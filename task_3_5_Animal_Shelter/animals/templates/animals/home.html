@@ -19,20 +19,30 @@
   {% for animal in animals %}
   <div class="col">
     <div class="card h-100 shadow-sm">
-      <img src="{{ animal.image.url }}" class="card-img-top" alt="" />
+      <img
+        src="{{ animal.photo.url }}"
+        class="card-img-top"
+        alt="{{ animal.title }}"
+      />
       <!-- photo url and name -->
       <div class="card-body">
-        <h5 class="card-title"></h5>
+        <h5 class="card-title">{{ animal.name }}</h5>
         <!-- name -->
-        <h6 class="card-subtitle mb-2 text-body-secondary"></h6>
+        <h6 class="card-subtitle mb-2 text-body-secondary">
+          {{ animal.species }} · {{ animal.age }} years
+        </h6>
         <!-- species · age -->
-        <p class="card-text"></p>
+        <p class="card-text">{{ animal.description }}</p>
         <!-- description, truncated -->
-        <a href="" class="btn btn-success">See more</a>
+        <a href="{% url 'detail' animal.id %}" class="btn btn-success"
+          >See more</a
+        >
         <!-- url to the detail page -->
       </div>
     </div>
   </div>
+  {% empty %}
+  <p>There are no animals waiting for adoption right now</p>
   <!-- end of the for loop -->
   {% endfor %}
 </div>
@@ -40,21 +50,25 @@
 <h2 class="h3 mt-5 mb-3">Latest news</h2>
 
 <div class="list-group">
+  {% for post in latest_posts %}
   <!-- for loop over the latest 3 news -->
   <a href="" class="list-group-item list-group-item-action">
     <!-- url to the news detail -->
     <div class="d-flex justify-content-between">
-      <h3 class="h6 mb-1"></h3>
+      <h3 class="h6 mb-1">{{post.title}}</h3>
       <!-- title -->
-      <small class="text-body-secondary"></small>
+      <small class="text-body-secondary">{{post.date}}</small>
       <!-- date -->
     </div>
     <p class="mb-1 small text-body-secondary"></p>
     <!-- body, truncated -->
   </a>
+  {%endfor%}
   <!-- end of the for loop -->
 </div>
 
-<a href="" class="btn btn-outline-success mt-3">All news</a>
+<a href="{% url 'news:all_posts' %}" class="btn btn-outline-success mt-3"
+  >All news</a
+>
 <!-- url to the news list -->
 {% endblock %}

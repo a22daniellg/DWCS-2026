@@ -24,7 +24,7 @@
         >
           <!-- TODO 2: src of the logo (static file static/images/logo.png) -->
           <img
-            src="{% static file 'static/images/logo.png' %}"
+            src="{% static 'images/logo.png' %}"
             alt="Logo"
             class="logo me-2"
           />
@@ -48,7 +48,9 @@
               <a class="nav-link" href="{% url 'home' %}">Animals</a>
             </li>
             <!-- TODO 4: link to the news list (it is in the news app) -->
-            <li class="nav-item"><a class="nav-link" href="#">News</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'news:all_posts' %}">News</a>
+            </li>
           </ul>
         </div>
       </div>

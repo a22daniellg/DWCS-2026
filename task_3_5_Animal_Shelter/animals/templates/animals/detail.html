@@ -1,11 +1,43 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <h1>test Detail</h1>
-  </body>
-</html>
+{% extends "base.html"%} {% block content %} {% load static %}
+<!--
+  Layout for animals/templates/animals/detail.html (photo on the left, data on the right).
+  You can adapt it for news/templates/news/detail.html.
+  Replace every comment with your Django variables and tags. All this goes inside the content block.
+-->
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <img
+      src="{{ animal.photo.url }}"
+      class="detail-img"
+      alt="{{ animal.name }}"
+    />
+    <!-- photo url and name -->
+  </div>
+  <div class="col-md-6">
+    <h1>{{ animal.name }}</h1>
+    <!-- name -->
+    {% if animal.adopted %}
+    <!-- if the animal is adopted: -->
+    <span class="badge text-bg-secondary mb-3">Adopted</span>
+    {% else %}
+    <!-- else: -->
+    <span class="badge text-bg-success mb-3">Waiting for a home</span>
+    {% endif %}
+    <!-- end if -->
+
+    <ul class="list-unstyled">
+      <li><strong>Species: {{ animal.species }}</strong></li>
+      <li><strong>Age: {{ animal.age }}</strong></li>
+      <li><strong>Arrival date: {{ animal.arrival_date}}</strong></li>
+      <!-- format: dd/mm/yyyy -->
+    </ul>
+
+    <p>{{ animal.description }}</p>
+    <!-- description -->
+
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary mt-3">Back</a>
+    <!-- url to the home page -->
+  </div>
+</div>
+{% endblock %}
