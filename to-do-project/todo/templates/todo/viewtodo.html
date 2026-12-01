@@ -1,0 +1,11 @@
+{% extends 'todo/base.html' %} {% block content %} {{erro}}
+<h1>{{ todo.title }}</h1>
+<p>{{ todo.memo }}</p>
+
+<form method="POST">
+  {% csrf_token %} {{form.as_p}}
+  <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'currenttodos' %}">Current todos</a>
+{% endblock %}

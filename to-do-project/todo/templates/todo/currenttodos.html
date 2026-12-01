@@ -1,0 +1,10 @@
+{% extends 'todo/base.html' %} {% block content %}
+<h1>Current to dos</h1>
+{% if todos %}
+<h1>{{ todos.count}} Current Todo{{ todos.count|pluralize }}</h1>
+{% for todo in todos %}
+<p>{{ todo.title }}</p>
+<a href="{% url 'viewtodo' todo.id %}">See more</a>
+{% endfor %} {% else %}
+<h1>You don`t have Todos</h1>
+{% endif %} {% endblock %}

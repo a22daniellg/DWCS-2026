@@ -1,11 +1,11 @@
 {% extends "base.html"%} {% block content %} {% load static %}
 <div class="row row-cols-1 row-cols-md-2 g-4">
   <!-- For each post -->
-  {% for post in all_posts%}
+  {% for post in latest_posts%}
   <div class="col">
     <div class="card h-100 shadow-sm">
       <!-- Show image only if it exists -->
-      {% if post.images.url %}
+      {% if post.images %}
       <img src="{{post.image.url}}" class="card-img-top" alt="" />
       {% endif %}
 
