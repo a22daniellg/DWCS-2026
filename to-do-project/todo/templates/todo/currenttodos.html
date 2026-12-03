@@ -2,8 +2,11 @@
 <h1>Current to dos</h1>
 {% if todos %}
 <h1>{{ todos.count}} Current Todo{{ todos.count|pluralize }}</h1>
-{% for todo in todos %}
+{% for todo in todos %} {% if todo.important %}
+<p><b>{{ todo.title }}</b></p>
+{% else %}
 <p>{{ todo.title }}</p>
+{% endif %}
 <a href="{% url 'viewtodo' todo.id %}">See more</a>
 {% endfor %} {% else %}
 <h1>You don`t have Todos</h1>
