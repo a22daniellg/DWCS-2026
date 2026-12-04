@@ -1,0 +1,24 @@
+<!--
+  Buttons for animals/detail.html (below the description).
+  They must be shown ONLY to the owner of the animal.
+  Edit is a link; "Mark as adopted" and "Delete" change the database, so they are POST forms.
+  Adapt it for news/detail.html (Edit + Delete, only for the author).
+-->
+
+<!-- if the logged-in user is the owner of the animal: -->
+<div class="d-flex flex-wrap gap-2 mt-3">
+  <a href="" class="btn btn-primary">Edit</a>                         <!-- url to edit this animal -->
+
+  <!-- if the animal is not adopted yet: -->
+  <form method="POST" action="">                                      <!-- url to adopt this animal -->
+    <!-- csrf token -->
+    <button type="submit" class="btn btn-success">Mark as adopted</button>
+  </form>
+  <!-- end if -->
+
+  <form method="POST" action="">                                      <!-- url to delete this animal -->
+    <!-- csrf token -->
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </form>
+</div>
+<!-- end if -->

@@ -1,0 +1,32 @@
+<!--
+  New menu for templates/base.html.
+  Replace the whole <ul class="navbar-nav ms-auto"> ... </ul> of your Task 1 base.html with this one
+  and complete the TODO comments with Django tags.
+  The links of logged-in users don't work until you create their URLs in Part C:
+  leave href="#" in them until then.
+-->
+<ul class="navbar-nav ms-auto align-items-lg-center">
+  <!-- TODO: link to the home page -->
+  <li class="nav-item"><a class="nav-link" href="#">Animals</a></li>
+  <!-- TODO: link to the adopted animals page -->
+  <li class="nav-item"><a class="nav-link" href="#">Adopted</a></li>
+  <!-- TODO: link to the news list -->
+  <li class="nav-item"><a class="nav-link" href="#">News</a></li>
+
+  <!-- TODO: if the user is logged in, show these links: -->
+    <li class="nav-item"><a class="nav-link" href="#">Add animal</a></li>      <!-- TODO: create an animal -->
+    <li class="nav-item"><a class="nav-link" href="#">My animals</a></li>      <!-- TODO: my animals -->
+    <li class="nav-item"><a class="nav-link" href="#">Write news</a></li>      <!-- TODO: create a news item -->
+    <li class="nav-item"><span class="navbar-text mx-2">Hello, USERNAME</span></li>   <!-- TODO: username -->
+    <li class="nav-item">
+      <!-- TODO: action = logout url (accounts app). Logout must be a POST form -->
+      <form action="#" method="POST">
+        <!-- TODO: csrf token -->
+        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+      </form>
+    </li>
+  <!-- TODO: else (the user is not logged in), show these links: -->
+    <li class="nav-item"><a class="nav-link" href="#">Sign up</a></li>                       <!-- TODO: sign up -->
+    <li class="nav-item"><a class="btn btn-light btn-sm ms-lg-2" href="#">Login</a></li>     <!-- TODO: login -->
+  <!-- TODO: end of the if -->
+</ul>

@@ -1,0 +1,16 @@
+{% extends "base.html"%} {% block content %} {% load static %}
+<article class="mx-auto" style="max-width: 800px">
+  <h1><!-- Titulo --></h1>
+  <p class="text-body-secondary"><!-- Data --></p>
+  {% if post.images %}
+  <!-- The image is optional: show it only if it exists -->
+  <img src="{{ post.image.url }}" class="detail-img mb-4" alt="" />
+  {% endif %}
+  <!-- The post body -->
+  {{ post.body}}
+
+  <a href="{% url 'news:all_posts' %}" class="btn btn-outline-secondary mt-3"
+    >Back to news</a
+  >
+</article>
+{% endblock %}

@@ -1,0 +1,35 @@
+<!--
+  Layout for every page with a form: sign up, login, add/edit animal, write/edit news.
+  Put it inside the content block and change the title and the button text.
+  Replace the comments with Django tags.
+-->
+{% extends "base.html"%} {% block content %} {% load static %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Sign up</h1>
+
+        <!-- if there is an error: -->
+        {% if error %}
+        <div class="alert alert-danger">
+          {{error}}<!-- the error message -->
+        </div>
+        {% endif %}
+        <!-- end if -->
+
+        <!-- enctype="multipart/form-data" is needed in the forms that upload images -->
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %} {{form.as_p}}
+          <!-- csrf token -->
+          <!-- the fields of the form, as paragraphs -->
+          <button type="submit" class="btn btn-success w-100">Save</button>
+        </form>
+
+        <a href="" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+        <!-- url of the previous page -->
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
