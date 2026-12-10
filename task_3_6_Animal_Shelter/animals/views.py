@@ -21,10 +21,36 @@ def create_animal(request):
         return render(request, 'animals/create_animal.html', {'form':form})
     else:
         try:
-            form = AnimalForm(request.POST)
+            form = AnimalForm(request.POST, request.FILES)
             newanimal = form.save(commit=False)
             newanimal.user = request.user
             newanimal.save()
             return redirect('home')
         except ValueError:
-            return render(request, 'animals/create_animals.html', {'form':form, 'erro':'Bad info'})
+            return render(request, 'animals/create_animal.html', {'form':form, 'erro':'Bad info'})
+
+@login_required
+def edit_animal(request, animal_id):
+    animal = get_object_or_404(Animal, pk=animal_id, user=request.user)
+    if request.method == 'GET':
+        form = AnimalForm(instance=animal)
+        return render(request, 'animals/animal_form.html', {'form':form, 'animal':animal, 'title':'Edit ' + animal.name})
+    else:
+        form = AnimalForm(request.POST, request.FILES, instance=animal)
+        form.save()
+        return redirect('detail', animal.id)
+
+@login_required
+def delete_animal(request, animal_id):
+    animal = get_object_or_404(Animal, pk=animal_id)
+    if request.method == 'POST':
+        animal.delete()
+        return redirect('home')
+
+@login_required
+def adopt_animal(request, animal_id):
+    animal = get_object_or_404(Todo, pk=animal_id)
+    if request.method == 'POST':
+        animal.adopted_date = timezone.now()
+        animal.save()
+        return redirect('home')

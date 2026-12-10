@@ -26,6 +26,9 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('animal/<int:animal_id>/', views.detail, name='detail'),
     path('animal/create', views.create_animal, name='create_animal'),
+    path('animal/<int:animal_id>/edit/', views.edit_animal, name='edit_animal'),
+    path('todo/<int:animal_id>/delete', views.delete_animal, name='delete_animal'),
+    path('todo/<int:animal_id>/adopt_animal', views.adopt_animal, name='adopt_animal'),
 
     # News
     path('news/', include('news.urls')),

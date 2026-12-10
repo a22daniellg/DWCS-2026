@@ -57,7 +57,9 @@
             <!-- TODO: if the user is logged in, show these links: -->
             {% if user.is_authenticated %}
             <li class="nav-item">
-              <a class="nav-link" href="#">Add animal</a>
+              <a class="nav-link" href="{% url 'create_animal' %}"
+                >Add animal</a
+              >
             </li>
             <!-- TODO: create an animal -->
             <li class="nav-item">

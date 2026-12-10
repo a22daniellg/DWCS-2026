@@ -40,4 +40,24 @@
     <!-- url to the home page -->
   </div>
 </div>
+<div class="d-flex flex-wrap gap-2 mt-3">
+  <a href="" class="btn btn-primary">Edit</a>
+  <!-- url to edit this animal -->
+
+  <!-- if the animal is not adopted yet: -->
+  {% if animal.adopted_date == null %}
+  <form method="POST" action="{% url 'adopt_animal' %}">
+    <!-- url to adopt this animal -->
+    <!-- csrf token -->
+    <button type="submit" class="btn btn-success">Mark as adopted</button>
+  </form>
+  {% endif %}
+  <!-- end if -->
+
+  <form method="POST" action="">
+    <!-- url to delete this animal -->
+    <!-- csrf token -->
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </form>
+</div>
 {% endblock %}
